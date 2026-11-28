@@ -4502,13 +4502,57 @@ function updatePixels()
     L5_env.pixelsLoaded = false
 end
 
----Gets a pixel or a region of pixels from the canvas.
+-- helper function for get()
+local function imageToData(img)
+  local w, h = img:getDimensions()
+  local prev = love.graphics.getCanvas() --save active canvas, or screen if nil
+  local canvas = love.graphics.newCanvas(w, h) --creates temp offscreen buffer to draw to
+  love.graphics.setCanvas(canvas)
+  love.graphics.clear(0, 0, 0, 0)
+  love.graphics.setColor(1, 1, 1, 1)
+  love.graphics.draw(img, 0, 0)
+  if prev then 
+    love.graphics.setCanvas(prev) 
+  else 
+    love.graphics.setCanvas() 
+  end
+  local data = canvas:newImageData()
+  canvas:release()
+  return data
+end
+
+---Gets a pixel or a region of pixels from the canvas or an image.
 ---get() is easy to use but it's not as fast as pixels. Use pixels to read many pixel values.
 ---With no parameters, get returns the entire window.
 ---@overload fun():Image Returns the entire window.
----@overload fun(x: number, y: number):table Returns the {R, G, B, A} values of the pixel at the given point as a table.
+---@overload fun(x: number, y: number):table Returns the {R, G, B, A} values of the pixel at the given point on a canvas as a table.
 ---@overload fun(x: number, y: number, w: number, h: number):Image Returns a subsection of the canvas as an image. The first two parameters are the coordinates for the upper-left corner of the subsection. The last two parameters are the width and height of the subsection.
-function get(x, y, w, h)
+---@overload fun(img: Image):Image Returns entire specified image.
+---@overload fun(img: Image, x: number, y: number):table Returns the {R, G, B, A} values of the pixel at the given point of an image as a table.
+---@overload fun(img: Image, x: number, y: number, w: number, h: number):Image Returns a subsection of an image as a new image. The first two parameters are the coordinates for the upper-left corner of the subsection. The last two parameters are the width and height of the subsection.
+function get(...)
+  local src, x, y, w, h = ...
+
+  if type(src) == "userdata" and src:type() == "Image" then -- type() is Lua and src:type() is Love2d method that will throw an error if called on a number
+    -- we have an image
+    if not x then
+      return src --pass through with no coordinate args
+    end
+
+    local data = imageToData(src)
+
+    if not w then
+        local r, g, b, a = data:getPixel(x, y)
+        return {r * 255, g * 255, b * 255, a * 255}
+    else -- Create a new ImageData for the sub-region
+      local sub = love.image.newImageData(w,h)
+      sub:paste(data, 0, 0, x, y, w, h)
+      return love.graphics.newImage(sub)
+    end
+
+  else --no image argument, so grab from canvas
+    x, y, w, h = ...
+
     if not x then
         -- No parameters: return entire window as image
         local wasActive = love.graphics.getCanvas() == L5_env.backBuffer
@@ -4543,6 +4587,7 @@ function get(x, y, w, h)
         end
         return love.graphics.newImage(subImageData)
     end
+  end
 end
 
 ---Sets the color of a pixel or draws an image to the canvas.
