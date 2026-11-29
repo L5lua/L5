@@ -4096,6 +4096,11 @@ function image(_img,_x,_y,_w,_h)
     _img = _img._canvas
   end
 
+  -- checks for valid image (image from loadImage() or a Canvas)
+  if not (type(_img) == "userdata" and (_img:type() == "Image" or _img:type() == "Canvas")) then
+    error("image() expects an Image, offscreen buffer or canvas but got a "..type(_img),2 )
+  end
+
   local originalWidth = _img:getWidth()
   local originalHeight = _img:getHeight()
   local xscale, yscale, ox, oy
