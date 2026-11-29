@@ -14,7 +14,7 @@ Missing from the list? To add yourself or someone else, open a pull request or c
 | [Nitish-bot](https://github.com/Nitish-bot)                            | 📖 doc                                                 |
 | [Quan Hoang](https://github.com/hmyam6090-lab)                         | 📖 doc 💡 example                                      |
 | [George Ibrahim](https://github.com/georgeibrahim1)                    | 💻 code                                                |
-| [Sof](https://tldr.nettime.org/@einsof)                                | 🐛 bug                                                 |
+| [Sof](https://tldr.nettime.org/@einsof)                                | 🐛 bug ⚠️ test                                         |
 | [Willy Martin Aguirre Rodriguez](https://github.com/marti1125)         | 📖 doc                                                 |
 | [farvardin](https://github.com/farvardin)                              | 📖 doc                                                 |
 | [Kartik Agaram](https://akkartik.name/)                                | 📖 doc                                                 |
@@ -33,4 +33,5 @@ Missing from the list? To add yourself or someone else, open a pull request or c
 | [Wenxuan Tang](https://github.com/201870041) (HCDE, Summer 2026)       | 📓 user testing                                        |
 | Ashley Zhang (HCDE, Summer 2026)                                       | 📓 user testing                                        |
 | [Samhita Bandodkar](https://github.com/samhitab05) (HCDE, Summer 2026) | 📓 user testing                                        |
-
+| [rainruse](https://github.com/rainruse)                                | 💻 code 👀 review 💡 example ⚠️ test                   |
+| [Joe McKay](https://github.com/joemckay55)                             | 🤔 ideas                                               |
