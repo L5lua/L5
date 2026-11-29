@@ -1,5 +1,5 @@
--- L5 0.2.5 (c) Lee Tusman and Contributors GNU LGPL2.1
-VERSION = '0.2.5'
+-- L5 0.2.6 (c) Lee Tusman and Contributors GNU LGPL2.1
+VERSION = '0.2.6'
 
 -- Internal table for L5 helper functions
 local L5_internal = {} 
