@@ -1302,6 +1302,8 @@ function L5_internal.updateLastKeyPressed()
   for _, k in ipairs(commonKeys) do
     if love.keyboard.isDown(k) then
       key = k
+      if key == 'space' then key = ' ' 
+      elseif key == 'return' or key == 'enter' then key = '\n' end
       keyIsPressed = true
       break -- Take the first key found
     end
